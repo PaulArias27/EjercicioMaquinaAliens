@@ -1,34 +1,40 @@
 package com.krakedev.maquinaAliens;
 
+
 public class Alien {
 
-    // atributos
     private int tamanio;
     private String color;
     private int numeroOjos;
     private int numeroBrazos;
     private int numeroPies;
+
     private double precioExtremidad;
     private double precioOjo;
     private double precioCuerpo;
+    private double precioTotal;
 
-    // constructor
-    public Alien(int tamanio, String color){
-        if (tamanio < 5 ){
+    public Alien(int tamanio, String color) {
+        if (tamanio < 5) {
             this.tamanio = 5;
-        }else if(tamanio > 30){
+        } else if (tamanio > 30) {
             this.tamanio = 30;
-        }else{
+        } else {
             this.tamanio = tamanio;
         }
-        this.color = color;
 
-        this.precioCuerpo = this.tamanio * 0.2;
-        this.precioExtremidad = this.tamanio * 0.1;
+        this.color = color;
+        this.numeroOjos = 0;
+        this.numeroBrazos = 0;
+        this.numeroPies = 0;
+
+        this.precioCuerpo = this.tamanio * 0.20;
+        this.precioExtremidad = this.tamanio * 0.10;
         this.precioOjo = this.tamanio * 0.05;
+
+        calcularPrecioTotal();
     }
 
-    // metodos getters
     public int getTamanio() {
         return tamanio;
     }
@@ -61,16 +67,63 @@ public class Alien {
         return precioCuerpo;
     }
 
-    //metodo imprimir 
-    public void imprimir(){
-        String mensaje = "TAMAÑO: " + this.tamanio + "\n" +
-                         "COLOR: " + this.color + "\n" +
-                         "NUMERO DE OJOS: " + this.numeroOjos + "\n" +
-                         "NUMERO DE BRAZOS: " + this.numeroBrazos + "\n" +
-                         "NUMERO DE PIES: " + this.numeroPies + "\n" +
-                         "PRECIO POR EXTREMIDAD: " + this.precioExtremidad + "\n" +
-                         "PRECIO POR OJO: " + this.precioOjo + "\n" +
-                         "PRECIO POR CUERPO: " + this.precioCuerpo;
-        System.out.println(mensaje);
+    public double getPrecioTotal() {
+        return precioTotal;
+    }
+
+    public boolean agregarBrazos(int cantidad) {
+        if ((numeroBrazos + numeroPies + cantidad) <= 10) {
+            numeroBrazos += cantidad;
+            calcularPrecioTotal();
+            return true;
+        }
+        return false;
+    }
+
+    public boolean agregarPiernas(int cantidad) {
+        if ((numeroBrazos + numeroPies + cantidad) <= 10) {
+            numeroPies += cantidad;
+            calcularPrecioTotal();
+            return true;
+        }
+        return false;
+    }
+
+    public boolean agregarOjos(int cantidad) {
+        int maxOjos = 0;
+
+        if (tamanio >= 5 && tamanio <= 10) {
+            maxOjos = 3;
+        } else if (tamanio <= 20) {
+            maxOjos = 5;
+        } else {
+            maxOjos = 7;
+        }
+
+        if ((numeroOjos + cantidad) <= maxOjos) {
+            numeroOjos += cantidad;
+            calcularPrecioTotal();
+            return true;
+        }
+
+        return false;
+    }
+
+    private void calcularPrecioTotal() {
+        precioTotal = precioCuerpo
+                + ((numeroBrazos + numeroPies) * precioExtremidad)
+                + (numeroOjos * precioOjo);
+    }
+
+    public void imprimir() {
+        System.out.println("Tamaño: " + tamanio);
+        System.out.println("Color: " + color);
+        System.out.println("Ojos: " + numeroOjos);
+        System.out.println("Brazos: " + numeroBrazos);
+        System.out.println("Piernas: " + numeroPies);
+        System.out.println("Precio cuerpo: " + precioCuerpo);
+        System.out.println("Precio extremidad: " + precioExtremidad);
+        System.out.println("Precio ojo: " + precioOjo);
+        System.out.println("Precio total: " + precioTotal);
     }
 }
